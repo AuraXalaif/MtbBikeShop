@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Часті запитання (FAQ)";
+}
+
+<div class="container mt-5 mb-5" style="max-width: 800px;">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark"><i class="bi bi-question-circle-fill text-primary"></i> Часті запитання (FAQ)</h2>
+        <p class="text-muted">Знайдіть швидкі відповіді на технічні та організаційні питання</p>
+    </div>
+
+    <div class="accordion shadow-sm rounded border-0" id="faqAccordion">
+        
+        <div class="accordion-item mb-2 border-0 rounded shadow-sm">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button fw-semibold text-dark bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    1. Як правильно підібрати розмір рами велосипеда?
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                <div class="accordion-body bg-light text-muted">
+                    Розмір рами (ростовка) залежить від вашого зросту. Для гірських велосипедів (MTB) базове співвідношення: 
+                    150–165 см — розмір S (15-16"), 165–178 см — розмір M (17-18"), 178–190 см — розмір L (19-20"). 
+                    Якщо ваш зріст на межі розмірів, для агресивного катання краще взяти меншу раму, для спокійних поїздок — більшу.
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item mb-2 border-0 rounded shadow-sm">
+            <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed fw-semibold text-dark bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    2. Які умови доставки та оплати товарів?
+                </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                <div class="accordion-body bg-light text-muted">
+                    Ми відправляємо товари по всій Україні через Нову Пошту. Ви можете оплатити замовлення онлайн картою на сайті або оформити накладений платіж (оплата при отриманні у відділенні). Велосипеди доставляються у спеціальних захисних коробках у частково розібраному вигляді (зняте переднє колесо, кермо та педалі).
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item mb-2 border-0 rounded shadow-sm">
+            <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed fw-semibold text-dark bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                    3. Чи надається гарантія на велосипеди?
+                </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                <div class="accordion-body bg-light text-muted">
+                    Так, на всі нові велосипеди надається офіційна гарантія від виробника: 5 років на раму та 12 місяців на навісне обладнання (перемикачі, гальма, амортизатори). Гарантія не поширюється на витратні матеріали (камери, покришки, гальмівні колодки та ланцюги).
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item border-0 rounded shadow-sm">
+            <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed fw-semibold text-dark bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                    4. Чи можна повернути або обміняти товар?
+                </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                <div class="accordion-body bg-light text-muted">
+                    Згідно із законодавством України, ви можете повернути або обміняти товар протягом 14 днів з моменту покупки. Товар приймається назад лише у тому випадку, якщо він не має слідів експлуатації, збережено товарний вигляд, оригінальну упаковку та чек.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

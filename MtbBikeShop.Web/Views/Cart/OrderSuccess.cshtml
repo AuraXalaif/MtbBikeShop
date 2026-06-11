@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Замовлення оформлено!";
+}
+
+<div class="container mt-5 text-center" style="max-width: 600px;">
+    <div class="card shadow border-0 p-5">
+        <div class="mb-4">
+            <i class="bi bi-check2-circle text-success display-1"></i>
+        </div>
+        
+        <h2 class="fw-bold text-dark">Дякуємо за замовлення!</h2>
+        <p class="text-muted fs-5 mt-2">Вашу заявку успішно оброблено базою даних MTB HUB.</p>
+        
+        <div class="alert alert-success border-0 bg-light my-4 p-3 text-start small">
+            <span class="d-block mb-1 text-dark fw-bold"><strong>Статус логістичних систем:</strong></span>
+            <span class="d-block text-muted">• Товари успішно списані з вашого віртуального кошика.</span>
+            <span class="d-block text-muted">• Ваше замовлення готове до відправки.</span>
+            <span class="d-block text-muted">• Менеджер вже збирає ваш байк на складі.</span>
+        </div>
+
+        <div class="d-grid gap-2">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg fw-semibold shadow-sm">
+                <i class="bi bi-house-door"></i> Повернутися до каталогу
+            </a>
+        </div>
+    </div>
+</div>

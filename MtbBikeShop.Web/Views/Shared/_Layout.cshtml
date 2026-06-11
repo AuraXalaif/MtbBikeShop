@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MtbBikeShop</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MtbBikeShop.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-4 py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-uppercase d-flex align-items-center gap-2" style="letter-spacing: 1px;" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-bicycle text-primary fs-3"></i> 
+                    <span>MtbBikeShop</span>
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between align-items-center mt-3 mt-lg-0">
+                    
+                    <ul class="navbar-nav flex-grow-1 gap-2 gap-lg-3 ms-lg-4">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium btn btn-light text-start px-3" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door"></i> Головна
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium btn btn-light text-start px-3" asp-area="" asp-controller="Cart" asp-action="Index">
+                                <i class="bi bi-cart3"></i> Кошик
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium btn btn-light text-start px-3" asp-controller="Forum" asp-action="Index">
+                                <i class="bi bi-chat-left-quote text-primary"></i> Форум
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium btn btn-light text-start px-3" asp-controller="Home" asp-action="Faq">
+                                <i class="bi bi-question-circle text-info"></i> FAQ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link text-dark fw-medium btn btn-light text-start px-3" asp-controller="Home" asp-action="Route">
+                                <i class="bi bi-map text-success"></i> Карта
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole("Supervisor"))
+                        {
+                            <li class="nav-item ms-lg-auto">
+                                <a class="nav-link text-danger fw-bold border border-danger rounded px-3 bg-danger bg-opacity-10" asp-area="" asp-controller="Admin" asp-action="Index">
+                                    <i class="bi bi-gear-fill"></i> Адмін-панель
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0 ms-lg-4 border-start-lg ps-lg-4">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-controller="Account" asp-action="Profile" class="text-decoration-none text-dark fw-semibold d-flex align-items-center gap-2 hover-opacity" title="Перейти до особистого кабінету">
+                                <i class="bi bi-person-circle fs-4 text-primary"></i>
+                                <span>@User.Identity.Name</span>
+                            </a>
+                            
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                <button type="submit" class="btn btn-outline-danger btn-sm fw-semibold px-3 rounded-pill">Вийти</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="d-flex gap-2 w-100">
+                                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm fw-semibold px-4 rounded-pill flex-grow-1">Увійти</a>
+                                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-sm fw-semibold px-4 rounded-pill flex-grow-1">Реєстрація</a>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-light mt-auto py-4">
+        <div class="container text-center fw-medium">
+            &copy; @DateTime.Now.Year — <span class="text-dark">MtbBikeShop</span>. Всі права захищено.
+        </div>
+    </footer>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

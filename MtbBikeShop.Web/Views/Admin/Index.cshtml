@@ -1,0 +1,54 @@
+@model IEnumerable<MtbBikeShop.Data.Entities.Product>
+
+@{
+    ViewData["Title"] = "Панель Адміністратора";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Керування автопарком MTB HUB</h2>
+        <a asp-action="Create" class="btn btn-primary d-flex align-items-center gap-2">
+            <i class="bi bi-plus-circle"></i> Додати новий байк
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Фото</th>
+                        <th>Назва моделі</th>
+                        <th>Бренд</th>
+                        <th>Категорія</th>
+                        <th>Ціна</th>
+                        <th class="text-end">Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <img src="/images/@(item.Id).jpg" class="rounded border" style="width: 60px; height: 40px; object-fit: contain; background: white;" onerror="this.onerror=null; this.src='/images/merida.jpg';">
+                            </td>
+                            <td class="fw-bold">@item.Name</td>
+                            <td>@item.Brand</td>
+                            <td><span class="badge bg-secondary">@item.Category?.Name</span></td>
+                            <td class="text-success fw-bold">@item.Price.ToString("C")</td>
+                            <td class="text-end">
+                                <div class="d-flex justify-content-end gap-2 pe-3">
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Ви впевнені, що хочете видалити цей велосипед та всі його ТТХ?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1">
+                                            <i class="bi bi-trash"></i> Видалити
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+@model MtbBikeShop.Data.Entities.ForumTopic
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-5 mb-5" style="max-width: 900px;">
+    
+    <div class="mb-4">
+        <a asp-controller="Forum" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Назад до списку тем
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0 p-4 bg-dark text-white rounded-bottom-0">
+        <h2 class="fw-bold mb-2">@Model.Title</h2>
+        <div class="d-flex align-items-center gap-2 small text-white-50">
+            <span>Автор теми:</span>
+            <span class="fw-bold text-warning">@@@(Model.User?.Login ?? "Rider")</span>
+            <span>•</span>
+            <span>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column gap-1 bg-light p-1 rounded-bottom shadow-sm">
+        @foreach (var post in Model.Posts.OrderBy(p => p.CreatedAt))
+        {
+            <div class="card border-0 border-bottom rounded-0 p-4 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width: 36px; height: 36px;">
+                            @(post.User?.Login?.Substring(0, 1).ToUpper() ?? "R")
+                        </div>
+                        <div>
+                            <span class="fw-bold text-dark d-block">@@@(post.User?.Login ?? "Rider")</span>
+                            <span class="badge bg-secondary style-badge font-monospace" style="font-size: 0.65rem;">@post.User?.Role</span>
+                        </div>
+                    </div>
+                    <small class="text-muted">@post.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</small>
+                </div>
+                <p class="mb-0 text-muted fs-5 ps-2 border-start border-3 border-primary-subtle" style="white-space: pre-line;">@post.Content</p>
+            </div>
+        }
+    </div>
+
+    <div class="card shadow-sm border-0 p-4 bg-white mt-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-reply-fill text-primary"></i> Додати відповідь в обговорення</h5>
+        
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form asp-controller="Forum" asp-action="AddPost" method="post">
+                <input type="hidden" name="topicId" value="@Model.Id" />
+                
+                <div class="mb-3">
+                    <textarea name="content" class="form-control" rows="4" placeholder="Напишіть вашу професійну думку або пораду..." required maxlength="2000"></textarea>
+                </div>
+                
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-dark fw-bold px-4">
+                        <i class="bi bi-chat-square-text-fill"></i> Надіслати повідомлення
+                    </button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center m-0 py-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> 
+                Щоб прийняти участь в обговоренні, вам необхідно <a asp-controller="Account" asp-action="Login" class="fw-bold alert-link">авторизуватися</a>.
+            </div>
+        }
+    </div>
+
+</div>

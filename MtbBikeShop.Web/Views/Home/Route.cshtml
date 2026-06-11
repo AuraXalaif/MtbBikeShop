@@ -1,0 +1,148 @@
+@{
+    ViewData["Title"] = "Маршрут";
+}
+
+<div class="container-fluid py-4">
+    <div class="row g-4">
+        <div class="col-xl-9 col-lg-8 text-center">
+            <div class="card bg-dark text-white p-3 shadow border-0" style="border-radius: 12px;">
+                <h3 class="mb-3 text-start fw-bold text-uppercase">Трейл на вершину</h3>
+                <div class="map-wrapper d-inline-block">
+                    <img src="~/images/trail.jpg" alt="Mountain Map" class="map-image" />
+                    
+                    @for (int i = 1; i <= 8; i++)
+                    {
+                        <div class="node" id="node-@i" data-id="@i">
+                            @i
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-4">
+            
+            <div class="card shadow mb-4 border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="card-title mb-0 fw-bold">База даних локації</h5>
+                </div>
+                <div class="card-body bg-light" id="info-panel">
+                    <p class="text-muted text-center my-4">Виберіть доступний вузол на карті, щоб завантажити тактичні дані.</p>
+                </div>
+            </div>
+
+            <div class="card shadow mb-4 border-0">
+                <div class="card-header bg-secondary text-white py-2">
+                    <h6 class="mb-0 fw-bold">Легенда</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="legend-badge bg-success me-3"></span>
+                        <div><strong>Пройдено</strong><br><small class="text-muted">Етап успішно завершено</small></div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="legend-badge bg-primary me-3"></span>
+                        <div><strong>Активно</strong><br><small class="text-muted">Доступно для проходження</small></div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="legend-badge bg-secondary-dark me-3"></span>
+                        <div><strong>Заблоковано</strong><br><small class="text-muted">Потрібно завершити попередні етапи</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow border-0">
+                <div class="card-body text-center p-3">
+                    <button id="btn-reset" class="btn btn-outline-danger w-100 fw-bold py-2">
+                        Скинути прогрес
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/routemap.js"></script>
+}
+
+<style>
+    /* Ядро стилей карты (ваша геометрия сохранена) */
+    .map-wrapper {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+
+    .map-image {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .node {
+        position: absolute;
+        width: 3.5vw; 
+        height: 3.5vw;
+        min-width: 32px;
+        min-height: 32px;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: clamp(0.75rem, 1.3vw, 1.1rem);
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 3px solid #ffffff;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        z-index: 10;
+    }
+
+    /* Динамические состояния узлов (управляются через JS) */
+    .node.completed { background: linear-gradient(135deg, #28a745, #1e7e34); border-color: #a3e635; }
+    .node.active { 
+        background: linear-gradient(135deg, #0d6efd, #0b5ed7); 
+        box-shadow: 0 0 20px rgba(13, 110, 253, 0.6);
+        animation: pulse-node 2s infinite;
+    }
+    .node.locked { background: linear-gradient(135deg, #868e96, #495057); opacity: 0.4; cursor: not-allowed; }
+
+    .node:hover:not(.locked) {
+        transform: translate(-50%, -50%) scale(1.2);
+        z-index: 20;
+        filter: brightness(1.15);
+    }
+
+    /* Ваша матрица координат */
+    #node-1 { top: 33.5%; left: 17.5%; }
+    #node-2 { top: 49.5%; left: 26.5%; }
+    #node-3 { top: 49.5%; left: 35.5%; }
+    #node-4 { top: 37.0%; left: 45.0%; }
+    #node-5 { top: 38.5%; left: 54.5%; }
+    #node-6 { top: 29.5%; left: 64.5%; }
+    #node-7 { top: 48.0%; left: 74.5%; }
+    #node-8 { top: 28.5%; left: 88.0%; }
+
+    /* Вспомогательные стили интерфейса */
+    .legend-badge { 
+        width: 18px; 
+        height: 18px; 
+        border-radius: 50%; 
+        display: inline-block; 
+        border: 2px solid #fff; 
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+    }
+    .bg-secondary-dark { background-color: #5a6268; }
+    
+    @@keyframes pulse-node {
+        0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.5); }
+        70% { box-shadow: 0 0 0 12px rgba(13, 110, 253, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+    }
+</style>

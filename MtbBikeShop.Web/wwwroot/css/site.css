@@ -1,0 +1,117 @@
+/* Світла тема (Enduro Light) */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+  --border-color: rgba(0,0,0,0.125);
+  --accent-color: #258cfb;
+}
+
+/* Темна тема (Enduro Dark) */
+body.dark-theme, [data-bs-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1a1a1a;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --accent-color: #00ffcc;
+}
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- інтеграція теми в компоненти BOOTSTRAP --- */
+
+/* Перехват управління карточками */
+.card {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color) !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Перехват управління навігаційною панеллю (Navbar) */
+.navbar {
+    background-color: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Синхронізація кольору тексту логотипа та посилань */
+.navbar-brand, .nav-link {
+    color: var(--text-color) !important;
+    transition: color 0.3s ease;
+}
+
+/* Опціонально: підсвічування акцентним кольором при наведенні */
+.navbar-brand:hover, .nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+/* Перехват управління текстом всередині карточок */
+.card-title, .card-text, .text-muted {
+    color: var(--text-color) !important;
+}
+
+/* Перехват керування елементами форм та фільтрів */
+.form-control, .form-select, .list-group-item {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* --- Базові настройки --- */
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem var(--bg-color), 0 0 0 0.25rem var(--accent-color);
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ========================================================== */
+/* --- Візуальна ідентифікація статусів замовлень (Admin) --- */
+/* ========================================================== */
+
+@keyframes pulse-delivered {
+    0% { background-color: rgba(25, 135, 84, 0.05); }
+    50% { background-color: rgba(25, 135, 84, 0.25); } 
+    100% { background-color: rgba(25, 135, 84, 0.05); }
+}
+
+.row-delivered td {
+    animation: pulse-delivered 2.5s infinite;
+}
+
+/* Приглушення відмінених замовлень. 
+   Використовуємо opacity для коректної роботи з темною темою */
+.table-light.text-muted td {
+    opacity: 0.6;
+    background-color: transparent !important; 
+}

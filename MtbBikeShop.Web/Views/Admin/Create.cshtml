@@ -1,0 +1,146 @@
+@model MtbBikeShop.Data.Entities.Product
+
+@{
+    ViewData["Title"] = "Додати новий байк";
+}
+
+<div class="container mt-4 mb-5" style="max-width: 800px;">
+    
+    <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active fw-bold text-primary" : "text-muted")" 
+               asp-controller="Admin" asp-action="Index">
+               <i class="bi bi-bicycle"></i> Керування автопарком
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Create" ? "active fw-bold text-primary" : "text-muted")" 
+               asp-controller="Admin" asp-action="Create">
+               <i class="bi bi-plus-circle"></i> Додати новий байк
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Orders" ? "active fw-bold text-primary" : "text-muted")" 
+               asp-controller="Admin" asp-action="Orders">
+               <i class="bi bi-box-seam"></i> Замовлення користувачів
+            </a>
+        </li>
+    </ul>
+
+    <div class="card shadow-sm border-0 p-4">
+        <h2 class="fw-bold mb-4 text-center"><i class="bi bi-plus-circle text-primary"></i> Нова позиція в автопарк</h2>
+        
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <h5 class="text-primary border-bottom pb-2 mb-3">Основна інформація</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Назва моделі</label>
+                    <input asp-for="Name" class="form-control" placeholder="Напр: Trail 5 SE" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Бренд</label>
+                    <input asp-for="Brand" class="form-control" placeholder="Напр: Cannondale" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Ціна (грн)</label>
+                    <input asp-for="Price" class="form-control" type="number" step="0.01" placeholder="34800" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Категорія</label>
+                    <select asp-for="CategoryId" class="form-select" required>
+                        @foreach (var cat in ViewBag.Categories)
+                        {
+                            <option value="@cat.Id">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <h5 class="text-primary border-bottom pb-2 mb-3">Специфікація: Рама та амортизація</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">Тип велосипеда</label>
+                    <input name="BikeType" class="form-control" placeholder="Хардтейл / Трейл" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Рік моделі</label>
+                    <input name="ModelYear" type="number" class="form-control" value="2026" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Макс. навантаження (кг)</label>
+                    <input name="MaxLoadKg" type="number" class="form-control" value="130" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Матеріал рами</label>
+                    <input name="FrameMaterial" class="form-control" placeholder="Алюміній / Карбон" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Розмір рами</label>
+                    <input name="FrameSize" class="form-control" placeholder="M / L / XL" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Тип підвіски</label>
+                    <input name="SuspensionType" class="form-control" placeholder="Hardtail / Full Suspension" />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Вилкова система</label>
+                    <input name="Fork" class="form-control" placeholder="SR Suntour / RockShox" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Хід вилки (мм)</label>
+                    <input name="ForkTravelMm" type="number" class="form-control" value="100" />
+                </div>
+            </div>
+
+            <h5 class="text-primary border-bottom pb-2 mb-3">Трансмісія, Ходова та Гальма</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Тип трансмісії</label>
+                    <input name="Drivetrain" class="form-control" placeholder="Механічна Shimano" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Кількість швидкостей</label>
+                    <input name="SpeedsCount" type="number" class="form-control" value="12" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Задній перемикач</label>
+                    <input name="RearDerailleur" class="form-control" placeholder="Shimano Deore M6100" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Манетки (Шифтери)</label>
+                    <input name="Shifters" class="form-control" placeholder="Shimano Deore" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Гальмівна система</label>
+                    <input name="Brakes" class="form-control" placeholder="Гідравлічні Shimano MT200" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Ротори</label>
+                    <input name="BrakeRotors" class="form-control" placeholder="180 / 160 мм" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Розмір коліс (дюйми)</label>
+                    <input name="WheelSize" type="number" class="form-control" value="29" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Покришки</label>
+                    <input name="Tires" class="form-control" placeholder="Schwalbe Rocket Rick" />
+                </div>
+            </div>
+
+            <h5 class="text-primary border-bottom pb-2 mb-3">Медіафайли</h5>
+            <div class="mb-4">
+                <label asp-for="ImageFile" class="form-label fw-semibold">Фотографія байка</label>
+                <input asp-for="ImageFile" class="form-control" type="file" accept="image/jpeg, image/png, image/webp" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between pt-3">
+                <a asp-action="Index" class="btn btn-outline-secondary">Назад до списку</a>
+                <button type="submit" class="btn btn-success px-4">Зберегти байк в базу</button>
+            </div>
+        </form>
+    </div>
+</div>

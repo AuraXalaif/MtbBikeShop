@@ -1,0 +1,113 @@
+@model IEnumerable<MtbBikeShop.Data.Entities.Order>
+@using MtbBikeShop.Data.Entities
+
+@{
+    ViewData["Title"] = "Керування замовленнями";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Історія замовлень</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Замовлень поки що немає.</div>
+    }
+    
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Дата</th>
+                    <th>Клієнт</th>
+                    <th>Товари</th>
+                    <th>Сума</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody id="orderTableBody">
+                @foreach (var order in Model)
+                {
+                    // Логіка візуальної ідентифікації
+                    bool isCancelled = order.Status == OrderStatus.Cancelled;
+                    bool isDelivered = order.Status == OrderStatus.Delivered;
+
+                    string rowClass = isDelivered ? "row-delivered" : (isCancelled ? "table-light text-muted" : "");
+                    string textClass = isCancelled ? "text-decoration-line-through" : "";
+                    string icon = isDelivered ? "✅ " : (isCancelled ? "❌ " : "");
+
+                    <tr class="@rowClass">
+                        <td class="@textClass">
+                            @icon @order.OrderDate.ToString("dd.MM.yyyy HH:mm")
+                        </td>
+                        <td class="@textClass">
+                            <strong>@order.CustomerName</strong><br />
+                            <small class="@(isCancelled ? "" : "text-muted")">@order.Phone</small>
+                        </td>
+                        <td class="@textClass">
+                            <ul class="list-unstyled mb-0 small">
+                                @foreach (var item in order.OrderItems)
+                                {
+                                    <li>• @(item.Product?.Name ?? "Товар видалено") (@item.Quantity шт.)</li>
+                                }
+                            </ul>
+                        </td>
+                        <td class="fw-bold @textClass">@order.TotalPrice.ToString("N2") ₴</td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post">
+                                <input type="hidden" name="id" value="@order.Id" />
+                                <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    @foreach (var status in Enum.GetValues<OrderStatus>())
+                                    {
+                                        <option value="@status" selected="@(order.Status == status)">
+                                            @status.ToString()
+                                        </option>
+                                    }
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/orderHub")
+            .build();
+
+        connection.on("ReceiveNewOrder", function (order) {
+            const tableBody = document.getElementById("orderTableBody");
+            const newRow = document.createElement("tr");
+
+            // Візуальна логіка "Тривоги" для замовлень > 20,000
+            if (order.isUrgent) {
+                newRow.classList.add("table-danger", "urgent-pulse");
+                if (Notification.permission === "granted") {
+                    new Notification("КРИТИЧНЕ ЗАМОВЛЕННЯ!", { body: `Сумма: ${order.total}` });
+                }
+            }
+
+            newRow.innerHTML = `
+                <td>${order.date}</td>
+                <td><strong>${order.client}</strong><br><small>${order.phone}</small></td>
+                <td>Новий запит</td>
+                <td class="fw-bold">${order.total}</td>
+                <td><span class="badge bg-warning">New</span></td>
+            `;
+
+            tableBody.insertBefore(newRow, tableBody.firstChild);
+        });
+
+        connection.start().catch(err => console.error(err.toString()));
+
+        // Запит прав на повідомлення
+        if (Notification.permission !== "granted") {
+            Notification.requestPermission();
+        }
+    </script>
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MtbBikeShop.Data/MtbBikeShop.Data.csproj" />
+  <Project Path="MtbBikeShop.Web/MtbBikeShop.Web.csproj" />
+</Solution>

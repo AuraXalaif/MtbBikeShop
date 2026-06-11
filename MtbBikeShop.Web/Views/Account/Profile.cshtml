@@ -1,0 +1,92 @@
+@model MtbBikeShop.Web.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "Особистий кабінет";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 rounded p-4 bg-light text-center">
+                
+                <div class="mb-3 d-flex justify-content-center">
+                    @if (!string.IsNullOrEmpty(Model.AvatarPath))
+                    {
+                        <img src="@Model.AvatarPath" alt="Avatar" class="rounded-circle object-fit-cover" style="width: 150px; height: 150px; border: 4px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+                    }
+                    else
+                    {
+                        <div class="display-1 text-secondary">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+                    }
+                </div>
+
+                <h3 class="fw-bold text-dark mt-2">@(string.IsNullOrEmpty(Model.FullName) ? Model.Login : Model.FullName)</h3>
+                
+                <span class="badge @(Model.Role == "Supervisor" ? "bg-danger" : "bg-primary") fs-6 px-3 py-2 rounded-pill mb-2">
+                    @Model.Role
+                </span>
+                
+                <hr />
+                
+                <div class="text-start mt-3">
+                    <p class="text-muted mb-1 small">Логін:</p>
+                    <p class="fw-semibold text-dark">@Model.Login</p>
+
+                    <p class="text-muted mb-1 small">Телефон:</p>
+                    <p class="fw-semibold text-dark">@(string.IsNullOrEmpty(Model.PhoneNumber) ? "Не вказано" : Model.PhoneNumber)</p>
+
+                    <p class="text-muted mb-1 small">Системний ідентифікатор:</p>
+                    <p class="fw-semibold text-dark">ID: #@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value</p>
+                </div>
+
+                <div class="mt-4">
+                    <a asp-action="EditProfile" class="btn btn-outline-primary w-100 fw-semibold">
+                        <i class="bi bi-pencil-square"></i> Редагувати профіль
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded p-4">
+                <h4 class="fw-bold text-dark mb-4"><i class="bi bi-bag-check-fill text-success"></i> Історія ваших замовлень</h4>
+
+                @if (!Model.Orders.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-cart-x text-muted display-4"></i>
+                        <p class="text-muted fs-5 mt-3">Ви ще не здійснили жодного замовлення.</p>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-primary mt-2">Перейти до каталогу</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>№ Замовлення</th>
+                                    <th>Дата</th>
+                                    <th>Отримувач</th>
+                                    <th>Сума</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var order in Model.Orders)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">#@order.Id</td>
+                                        <td class="text-muted">@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                        <td>@order.CustomerName</td>
+                                        <td class="fw-bold text-success">@order.TotalPrice.ToString("N0") ₴</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

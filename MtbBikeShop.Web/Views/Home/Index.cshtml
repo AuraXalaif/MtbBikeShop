@@ -1,0 +1,285 @@
+﻿@using MtbBikeShop.Data.Entities
+@model IEnumerable<MtbBikeShop.Data.Entities.Product>
+
+@{
+    ViewData["Title"] = "MTB Shop - Головна";
+    var categories = ViewBag.Categories as IEnumerable<Category> ?? new List<Category>();
+    var currentFrameSizes = ViewData["CurrentFrameSizes"] as string[] ?? Array.Empty<string>();
+}
+
+<div class="container d-flex justify-content-end mb-4">
+    <button class="btn btn-outline-secondary d-flex align-items-center gap-2" id="themeToggler" onclick="toggleTheme()">
+        <i class="bi bi-moon-fill" id="themeIcon"></i> 
+        <span id="themeText">Темна тема</span>
+    </button>
+</div>
+
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold">Mountain bike shop</h1>
+    <p class="lead text-muted">The best equipment for trails, downhill and cross-country.</p>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm border-secondary-subtle p-4 sticky-top" style="top: 20px; z-index: 100;">
+                <h5 class="fw-bold mb-3"><i class="bi bi-funnel-fill text-primary"></i> Фільтрація</h5>
+                <hr />
+                
+                <form asp-controller="Home" asp-action="Index" method="get">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted">Пошук моделі/бренду</label>
+                        <div class="input-group">
+                            <span class="input-group-text border-end-0 bg-transparent"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" name="searchString" class="form-control border-start-0" placeholder="Наприклад: KTM..." value="@ViewData["CurrentSearch"]" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted">Категорія</label>
+                        <select name="categoryId" class="form-select">
+                            <option value="">Всі категорії</option>
+                            @foreach (var cat in categories)
+                            {
+                                if (ViewData["CurrentCategory"]?.ToString() == cat.Id.ToString())
+                                {
+                                    <option value="@cat.Id" selected="selected">@cat.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@cat.Id">@cat.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted">Ціновий діапазон (₴)</label>
+                        <div class="d-flex gap-2">
+                            <input type="number" name="minPrice" class="form-control" placeholder="Від" value="@ViewData["CurrentMinPrice"]" min="0" />
+                            <input type="number" name="maxPrice" class="form-control" placeholder="До" value="@ViewData["CurrentMaxPrice"]" min="0" />
+                        </div>
+                    </div>
+
+                    <div class="mb-4 border-top pt-3">
+                        <label class="form-label fw-semibold small text-muted mb-1">Калькулятор ростовки (см)</label>
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text bg-transparent"><i class="bi bi-person-height"></i></span>
+                            <input type="number" id="userHeightInput" class="form-control" placeholder="Введіть свій зріст" min="140" max="210" oninput="calculateFrameSize()" />
+                            <span class="input-group-text text-muted small bg-transparent" id="heightSuggestion">—</span>
+                        </div>
+
+                        <label class="form-label fw-semibold small text-muted mb-1">Розмір рами</label>
+                        <div class="d-flex flex-wrap gap-1">
+                            <input type="checkbox" class="btn-check frame-size-checkbox" id="sizeS" name="frameSizes" value="S" @(currentFrameSizes.Contains("S") ? "checked" : "")>
+                            <label class="btn btn-outline-secondary btn-sm py-1 px-3 flex-fill" for="sizeS">S</label>
+
+                            <input type="checkbox" class="btn-check frame-size-checkbox" id="sizeM" name="frameSizes" value="M" @(currentFrameSizes.Contains("M") ? "checked" : "")>
+                            <label class="btn btn-outline-secondary btn-sm py-1 px-3 flex-fill" for="sizeM">M</label>
+
+                            <input type="checkbox" class="btn-check frame-size-checkbox" id="sizeL" name="frameSizes" value="L" @(currentFrameSizes.Contains("L") ? "checked" : "")>
+                            <label class="btn btn-outline-secondary btn-sm py-1 px-3 flex-fill" for="sizeL">L</label>
+
+                            <input type="checkbox" class="btn-check frame-size-checkbox" id="sizeXL" name="frameSizes" value="XL" @(currentFrameSizes.Contains("XL") ? "checked" : "")>
+                            <label class="btn btn-outline-secondary btn-sm py-1 px-3 flex-fill" for="sizeXL">XL</label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold">
+                            <i class="bi bi-sliders"></i> Застосувати
+                        </button>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                            Скинути фільтри
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @if (!Model.Any())
+                {
+                    <div class="col-12 text-center mt-5">
+                        <div class="card p-5 border-0 shadow-sm">
+                            <i class="bi bi-exclamation-diamond text-warning display-4 mb-3"></i>
+                            <h4 class="fw-bold">Нічого не знайдено</h4>
+                            <p class="text-muted">Ні один байк не відповідає заданим параметрам фільтрації.</p>
+                            <div class="mt-2">
+                                <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-primary">Повернутися до повного списку</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var product in Model)
+                    {
+                        <div class="col">
+                            <div class="card h-100 shadow-sm border border-secondary-subtle transition-all d-flex flex-column">
+                                
+                                <div class="rounded-top d-flex align-items-center justify-content-center p-3" style="height: 220px; background-color: transparent;">
+                                    <img src="/images/@(product.Id).jpg" class="img-fluid" alt="@product.Name" style="max-height: 100%; object-fit: contain;" onerror="this.onerror=null; this.src='/images/merida.jpg';">
+                                </div>
+
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="mb-3">
+                                        <h5 class="card-title fw-bold mb-1" style="font-size: 1.1rem; min-height: 2.6rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;" title="@product.Name">
+                                            @product.Name
+                                        </h5>
+                                        <p class="text-muted small mb-2">Brand: <span class="fw-semibold text-secondary">@product.Brand</span></p>
+                                        <span class="badge bg-primary">@product.Category?.Name</span>
+                                    </div>
+                                    
+                                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <div class="text-nowrap me-2">
+                                            <span class="h5 mb-0 text-success fw-bold">
+                                                @product.Price.ToString("N0")&nbsp;<span class="fs-6 fw-semibold">₴</span>
+                                            </span>
+                                        </div>
+                                        
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <a asp-controller="Home" asp-action="Details" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm px-2">Details</a>
+                                            
+                                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline m-0">
+                                                <input type="hidden" name="productId" value="@product.Id" />
+                                                <button type="submit" class="btn btn-success btn-sm d-flex align-items-center gap-1 px-2" id="cartBtn-@product.Id">
+                                                    <i class="bi bi-cart-plus"></i> Add to Cart
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const savedTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-bs-theme", savedTheme);
+        updateThemeUI(savedTheme);
+    });
+
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute("data-bs-theme");
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        
+        document.documentElement.setAttribute("data-bs-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        updateThemeUI(newTheme);
+    }
+
+    function updateThemeUI(theme) {
+        const text = document.getElementById("themeText");
+        const icon = document.getElementById("themeIcon");
+        const toggler = document.getElementById("themeToggler");
+
+        if (theme === "dark") {
+            text.innerText = "🌕";
+            icon.className = "bi bi-sun-fill";
+            toggler.className = "btn btn-outline-warning d-flex align-items-center gap-2";
+            document.body.classList.add('dark-theme');
+        } else {
+            text.innerText = "🌑";
+            icon.className = "bi bi-moon-fill";
+            toggler.className = "btn btn-outline-secondary d-flex align-items-center gap-2";
+            document.body.classList.remove('dark-theme');
+        }
+    }
+
+    function calculateFrameSize() {
+        const heightInput = document.getElementById("userHeightInput");
+        const suggestionSpan = document.getElementById("heightSuggestion");
+        const height = parseInt(heightInput.value);
+
+        document.querySelectorAll('.frame-size-checkbox').forEach(cb => cb.checked = false);
+
+        if (isNaN(height) || height < 140 || height > 220) {
+            suggestionSpan.innerText = "—";
+            suggestionSpan.className = "input-group-text bg-transparent text-muted small";
+            return;
+        }
+
+        let recommendedSize = "";
+        
+        if (height >= 145 && height < 165) {
+            recommendedSize = "S";
+        } else if (height >= 165 && height < 178) {
+            recommendedSize = "M";
+        } else if (height >= 178 && height < 188) {
+            recommendedSize = "L";
+        } else if (height >= 188 && height <= 210) {
+            recommendedSize = "XL";
+        }
+
+        if (recommendedSize !== "") {
+            const checkbox = document.getElementById("size" + recommendedSize);
+            if (checkbox) {
+                checkbox.checked = true;
+                suggestionSpan.innerText = "Рекомендовано: " + recommendedSize;
+                suggestionSpan.className = "input-group-text bg-success text-white small fw-bold";
+            }
+        } else {
+            suggestionSpan.innerText = "Не знайдено";
+            suggestionSpan.className = "input-group-text bg-warning text-dark small";
+        }
+    }
+</script>
+
+<style>
+    .transition-all {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="cartToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i> 
+                Велосипед <strong id="toastBikeName"></strong> успішно додано до кошика!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.btn-success').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault(); 
+
+                const form = this.closest('form');
+                const card = this.closest('.card');
+                const bikeName = card.querySelector('h5').innerText;
+
+                document.getElementById('toastBikeName').innerText = bikeName;
+                const toastEl = document.getElementById('cartToast');
+                const toast = new bootstrap.Toast(toastEl);
+                toast.show();
+
+                setTimeout(() => {
+                    if (form.checkValidity()) {
+                        HTMLFormElement.prototype.submit.call(form);
+                    }
+                }, 800);
+            });
+        });
+    </script>
+}
